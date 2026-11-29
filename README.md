@@ -4,6 +4,8 @@ Quantitative research on Indian equities.
 
 ## Betting against beta on the Nifty 50
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://betting-against-beta-nifty.streamlit.app)
+
 Tests the low-beta anomaly: do the least volatile Nifty 50 stocks deliver better risk-adjusted returns than the index?
 
 **Method**
