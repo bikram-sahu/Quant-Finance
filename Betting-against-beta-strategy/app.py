@@ -72,7 +72,7 @@ def top10_low_beta_stocks(on_date):
     "A function to calculate top 10 low beta stocks on a given date"
     nifty_on_date = nifty_constituents.loc[on_date]
     nifty_on_date = nifty_on_date[nifty_on_date == 1.0].index.to_list()
-    nifty_stocks = pd.DataFrame(nifty_on_date, columns= {"Stocks"})
+    nifty_stocks = pd.DataFrame(nifty_on_date, columns=["Stocks"])
     nifty_stocks["Beta"] = nifty_stocks["Stocks"].apply(lambda row: compute_stock_beta(row, on_date))
     nifty_stocks.sort_values(by=['Beta'], inplace=True)
     
@@ -85,7 +85,7 @@ def daily_return_for_the_month(portfolio, month_start, month_end):
     monthly_returns["temp"] = monthly_returns.apply(np.sum, axis=1)
     monthly_returns.temp = monthly_returns.temp
     monthly_returns["ret"] = (monthly_returns.temp - monthly_returns.temp.shift(1))/monthly_returns.temp.shift(1)
-    monthly_returns["ret"].iloc[0] = (monthly_returns["temp"].iloc[0] - n_stocks)/n_stocks
+    monthly_returns.iloc[0, monthly_returns.columns.get_loc("ret")] = (monthly_returns["temp"].iloc[0] - n_stocks)/n_stocks
     monthly_returns = monthly_returns[["ret"]]
     return monthly_returns
 
@@ -113,7 +113,7 @@ def max_dd(DF):
     max_dd = df["drawdown_pct"].max()
     return max_dd
 
-@st.cache
+@st.cache_data
 def Complete_Portfolio_return(start_month=0, end_month=119):
     portfolio_return = pd.DataFrame()
     portfolio_stock_list = []
@@ -191,9 +191,9 @@ st.plotly_chart(fig1)
 portfolio_yearly_returns = portfolio_return_range["ret"] + 1
 
 yearly_returns = nifty_return["ret"] + 1
-yearly_returns = yearly_returns.resample("Y").prod() -1
+yearly_returns = yearly_returns.resample("YE").prod() -1
 yearly_returns = yearly_returns.to_frame(name="nifty_ret")
-yearly_returns["portfolio_ret"] = portfolio_yearly_returns.resample("Y").prod() -1
+yearly_returns["portfolio_ret"] = portfolio_yearly_returns.resample("YE").prod() -1
 
 years = yearly_returns.index.year.to_list()
 fig3 = go.Figure()
